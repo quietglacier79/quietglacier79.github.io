@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9.1网页版无需安装直接打开_浏览器在线访问入口_免下载即点即用指南</title>
+<meta name="description" content="9.1网页版无需安装直接打开，浏览器输入地址即可在线访问，免下载、免安装、免插件，讲清入口识别、设备适配、常见问题与安全访问要点。">
+<meta name="keywords" content="9.1网页版无需安装直接打开,在线访问入口,免安装浏览器版,即点即用">
+<link rel="canonical" href="https://www.example-91web.com/">
+<meta property="og:title" content="9.1网页版无需安装直接打开">
+<meta property="og:description" content="浏览器直接访问的9.1网页版，免安装即点即用，多端适配与访问指南。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-deep:#123a8a;
+  --brand-soft:#e8f0ff;
+  --accent:#00a884;
+  --accent-soft:#e3f8f3;
+  --ink:#16202e;
+  --ink-2:#43536b;
+  --ink-3:#6b7b93;
+  --line:#dde4ee;
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(22,32,46,.08);
+  --shadow-lg:0 14px 40px rgba(22,32,46,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline;outline:none}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.5rem,3.2vw,2.5rem);letter-spacing:.5px}
+h2{font-size:clamp(1.25rem,2.2vw,1.8rem)}
+h3{font-size:clamp(1.05rem,1.5vw,1.25rem)}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 20px}
+
+/* 顶部公告 */
+.topbar{background:linear-gradient(90deg,var(--brand-deep),var(--brand));color:#eaf2ff;font-size:.85rem}
+.topbar .wrap{display:flex;gap:12px;justify-content:space-between;align-items:center;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.topbar strong{color:#fff}
+
+/* 导航 */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:18px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;color:var(--brand-deep);white-space:nowrap}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;display:grid;place-items:center;font-size:.95rem;letter-spacing:-1px;box-shadow:var(--shadow)}
+.nav-links{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.nav-links a{color:var(--ink-2);padding:8px 12px;border-radius:10px;font-size:.95rem;transition:.18s}
+.nav-links a:hover{background:var(--brand-soft);color:var(--brand-deep);text-decoration:none}
+.nav-toggle{display:none;margin-left:auto;background:var(--brand-soft);border:1px solid var(--line);color:var(--brand-deep);font-size:1.15rem;width:44px;height:44px;border-radius:12px;cursor:pointer}
+.nav-toggle:hover{background:#d8e6ff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font-size:.95rem;font-weight:600;padding:11px 20px;border-radius:12px;background:var(--brand);color:#fff;transition:.18s;font-family:inherit}
+.btn:hover{background:var(--brand-deep);text-decoration:none;transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--brand-deep);border:1.5px solid var(--brand)}
+.btn.ghost:hover{background:var(--brand-soft)}
+.btn.small{padding:8px 14px;font-size:.88rem;border-radius:10px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(1000px 460px at 88% -10%,rgba(0,168,132,.20),transparent 60%),
+  radial-gradient(900px 480px at 6% 10%,rgba(31,111,235,.20),transparent 62%),
+  linear-gradient(160deg,#eef4ff,#f6f8fc 55%);
+  padding:clamp(36px,6vw,72px) 0 clamp(28px,4vw,52px);}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,4vw,52px);align-items:center}
+.hero h1{margin-bottom:.35em}
+.hero .lead{font-size:clamp(1rem,1.3vw,1.15rem);color:var(--ink-2);max-width:60ch}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.badge{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:.82rem;color:var(--ink-2);box-shadow:0 2px 8px rgba(22,32,46,.04)}
+.hero-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow-lg)}
+.hero-card h3{font-size:.95rem;color:var(--ink-3);font-weight:600;margin-bottom:12px}
+.urlbox{display:flex;gap:8px;align-items:center;background:var(--brand-soft);border:1px dashed #b9cff5;border-radius:12px;padding:8px 10px;font-size:.9rem;overflow:hidden}
+.urlbox span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--brand-deep);font-family:ui-monospace,Consolas,monospace}
+.hero-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px;font-size:.92rem;color:var(--ink-2)}
+.hero-list li{display:flex;gap:9px;align-items:flex-start}
+.dot{flex:0 0 8px;height:8px;border-radius:50%;background:var(--accent);margin-top:.58em}
+
+/* 分区 */
+section{padding:clamp(38px,5vw,68px) 0}
+section:nth-of-type(even){background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:760px;margin-bottom:clamp(20px,3vw,34px)}
+.sec-head p{color:var(--ink-2);margin-bottom:0}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:10px}
+
+/* 网格卡片 */
+.grid{display:grid;gap:18px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#c3d6f7}
+.card h3{color:var(--brand-deep)}
+.card p{color:var(--ink-2);font-size:.94rem;margin-bottom:0}
+.card .ico{width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:#00795e;display:grid;place-items:center;font-size:1.2rem;margin-bottom:14px;font-weight:700}
+
+/* 步骤 */
+.steps{counter-reset:step;display:grid;gap:16px}
+.step{display:grid;grid-template-columns:56px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.step::before{counter-increment:step;content:counter(step);width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;display:grid;place-items:center;font-size:1.3rem;font-weight:800}
+.step h3{margin-bottom:.3em}
+.step p{margin-bottom:0;color:var(--ink-2);font-size:.94rem}
+
+/* 图文 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,46px);align-items:center}
+.figure{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-lg);background:#dfe9fa}
+.figure figcaption{font-size:.8rem;color:var(--ink-3);background:var(--card);padding:10px 14px}
+
+/* 列表 */
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.checklist li{position:relative;padding-left:30px;color:var(--ink-2);font-size:.95rem}
+.checklist li::before{content:"✓";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:#00795e;font-size:.78rem;display:grid;place-items:center;font-weight:800;margin-top:.28em}
+
+/* 筛选 */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--ink-2);border-radius:999px;padding:8px 16px;font-size:.88rem;cursor:pointer;transition:.18s;font-family:inherit}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.searchbox{margin-left:auto;display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 8px 6px 14px}
+.searchbox input{border:none;outline:none;font-size:.92rem;padding:6px 0;width:min(230px,46vw);font-family:inherit;color:var(--ink);background:transparent}
+.empty{padding:26px;text-align:center;color:var(--ink-3);border:1px dashed var(--line);border-radius:var(--radius);background:var(--card);display:none}
+.empty.show{display:block}
+.faq-item.hide,.qa-card.hide{display:none}
+
+/* FAQ */
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:18px 52px 18px 20px;font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;position:relative;font-family:inherit}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:1.35rem;color:var(--brand);font-weight:400;transition:.2s}
+.faq-item.open .faq-q::after{content:"−"}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--ink-2);font-size:.94rem}
+.faq-a p{padding:0 20px 18px;margin:0}
+
+/* 评论/互动 */
+.qa-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);transition:border-color .2s}
+.qa-card:hover{border-color:#c3d6f7}
+.qa-top{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--brand-soft),var(--accent-soft));display:grid;place-items:center;font-weight:800;color:var(--brand-deep);font-size:.9rem}
+.qa-top b{font-size:.94rem}
+.qa-top small{color:var(--ink-3);margin-left:auto;font-size:.8rem}
+.qa-card p{font-size:.94rem;color:var(--ink-2);margin-bottom:12px}
+.act-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.act{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:.83rem;color:var(--ink-2);cursor:pointer;transition:.18s;font-family:inherit;display:inline-flex;gap:6px;align-items:center}
+.act:hover{border-color:var(--brand);color:var(--brand-deep)}
+.act.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-deep);font-weight:600}
+.act.fav.on{background:#fff6e0;border-color:#e0a700;color:#8a6600}
+
+/* 数据条 */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;text-align:center}
+.stat b{display:block;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--brand-deep);line-height:1.2}
+.stat span{font-size:.86rem;color:var(--ink-3)}
+
+/* 表格 */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--brand-soft);color:var(--brand-deep);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td{color:var(--ink-2)}
+
+/* 页脚 */
+footer{background:linear-gradient(160deg,#12233f,#0e2a4a);color:#c9d7ea;padding:clamp(38px,5vw,60px) 0 26px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;margin-bottom:28px}
+footer h4{color:#fff;font-size:.95rem;margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.88rem}
+footer a{color:#c9d7ea}
+footer a:hover{color:#fff}
+.foot-desc{font-size:.88rem;color:#a9bcd6;max-width:36ch}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.13);padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.82rem;color:#93a8c4}
+.foot-bottom a{color:#c9d7ea}
+
+/* 返回顶部 & Toast */
+.totop{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s;z-index:70}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{background:var(--brand-deep)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:#16202e;color:#fff;padding:11px 22px;border-radius:999px;font-size:.88rem;opacity:0;pointer-events:none;transition:.25s;z-index:90;box-shadow:var(--shadow-lg);max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:768px){
+  .nav-toggle{display:block}
+  .nav-links{display:none;order:4;width:100%;flex-direction:column;gap:2px;margin-left:0;padding:10px 0 4px;border-top:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:11px 12px;font-size:.95rem}
+  .nav{flex-wrap:wrap;gap:10px}
+  .grid-3,.grid-2,.grid-4{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr}
+  .step{grid-template-columns:44px 1fr;padding:16px;gap:12px}
+  .step::before{width:44px;height:44px;font-size:1.1rem;border-radius:12px}
+  .searchbox{margin-left:0;width:100%}
+  .searchbox input{width:100%}
+  .foot-grid{grid-template-columns:1fr;gap:22px}
+  .hero-actions .btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><strong>9.1网页版</strong> · 浏览器直接打开，无需下载安装</span>
+    <span>内容更新：2026年12月3日</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="9.1网页版首页">
+      <span class="mark">9.1</span> 9.1网页版
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="展开导航菜单">☰</button>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#intro">产品介绍</a>
+      <a href="#access">访问步骤</a>
+      <a href="#feature">核心特性</a>
+      <a href="#device">设备适配</a>
+      <a href="#scene">使用场景</a>
+      <a href="#faq">常见问题</a>
+      <a href="#qa">用户答疑</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Browser Only · No Install</span>
+        <h1 id="hero-title">9.1网页版无需安装直接打开</h1>
+        <p class="lead">不需要下载客户端，不必等待安装包，也不用额外插件。打开任意主流浏览器，在地址栏输入入口地址，就能进入 9.1 网页版界面开始使用。我们把访问链路、设备适配、安全识别和常见问题整理在同一页，让你第一次访问就少走弯路。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#access">查看访问步骤</a>
+          <a class="btn ghost" href="#faq">遇到问题？</a>
+        </div>
+        <div class="badges">
+          <span class="badge">免下载</span>
+          <span class="badge">免安装</span>
+          <span class="badge">多端自适应</span>
+          <span class="badge">即点即用</span>
+          <span class="badge">无需插件</span>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="访问信息速览">
+        <h3>访问方式速览</h3>
+        <div class="urlbox">
+          <span id="entryUrl">https://www.example-91web.com/</span>
+          <button class="btn small" id="copyEntry" data-copy="https://www.example-91web.com/" type="button">复制</button>
+        </div>
+        <ul class="hero-list">
+          <li><i class="dot"></i><span>推荐浏览器：Chrome、Edge、Safari、Firefox 近期版本</span></li>
+          <li><i class="dot"></i><span>桌面端与移动端共用同一入口，自动适配</span></li>
+          <li><i class="dot"></i><span>首次打开建议收藏页面到浏览器书签</span></li>
+          <li><i class="dot"></i><span>遇到白屏先刷新，再检查网络与浏览器版本</span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 产品介绍 -->
+  <section id="intro" aria-labelledby="intro-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">About</span>
+        <h2 id="intro-title">什么是 9.1网页版无需安装直接打开</h2>
+        <p>一句话说明：把熟悉的 9.1 功能搬到浏览器里，用网页的方式完成访问与操作，省掉本地安装这一步。</p>
+      </div>
+
+      <div class="split">
+        <div>
+          <p>传统的本地程序需要下载安装包、选择安装路径、等待解压与写入，遇到系统权限限制时还得反复确认。9.1 网页版把这个过程压缩成了一步：浏览器访问。入口地址打开后页面会自动加载界面与功能模块，用户看到的是完整可用的操作面板，而不是一个下载按钮。</p>
+          <p>所谓“无需安装直接打开”，指的是整套交互运行在浏览器渲染环境中。它不往你的设备里写入独立客户端文件，不占用系统菜单入口，也不需要单独的后台常驻进程。关闭标签页，访问即结束；下次再进来，重新打开网页即可，页面状态由浏览器本地存储与账号信息共同承接。</p>
+          <p>这种方式特别适合临时使用、跨设备使用和办公环境受限的场景。你在公司电脑上打开浏览器就能进入，回家用平板同样能继续；换设备不用重新装一遍，也不用担心版本不一致导致的界面差异。</p>
+        </div>
+        <figure class="figure">
+          <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1000&q=70" alt="在笔记本电脑浏览器中直接打开 9.1 网页版界面，无需安装客户端" loading="lazy" width="1000" height="667">
+          <figcaption>浏览器地址栏输入入口即可进入 9.1 网页版，页面自动适配当前窗口大小。</figcaption>
+        </figure>
+      </div>
+
+      <div class="grid grid-3" style="margin-top:26px">
+        <article class="card">
+          <div class="ico" aria-hidden="true">⇩</div>
+          <h3>没有下载等待</h3>
+          <p>跳过安装包下载与解压环节，网络通畅时刷新即进，减少首次使用的门槛与等待时间。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◎</div>
+          <h3>版本始终保持一致</h3>
+          <p>打开的就是当前线上版本，不用手动更新，也不必处理旧版本残留文件与兼容提示。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">⇄</div>
+          <h3>换设备继续用</h3>
+          <p>同一个入口在电脑、平板、手机上都能访问，界面按屏幕宽度重排，操作路径保持一致。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 访问步骤 -->
+  <section id="access" aria-labelledby="access-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Quick Start</span>
+        <h2 id="access-title">9.1网页版无需安装直接打开的四个步骤</h2>
+        <p>按照下面的顺序操作，绝大多数访问问题都能在一次流程里解决。</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div>
+            <h3>打开主流浏览器</h3>
+            <p>桌面端推荐 Chrome、Edge、Firefox 或 Safari 的近期版本；移动端使用系统自带浏览器或常用第三方浏览器都可以。尽量避开过旧的浏览器内核，否则可能出现样式错位或脚本不执行。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>输入或粘贴入口地址</h3>
+            <p>在地址栏完整输入网页版入口地址后回车，注意不要漏掉协议头与末尾斜杠。建议首次访问成功后就把页面加入书签，以后打开书签即可，避免手工输入出错。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>等待页面加载完成</h3>
+            <p>首次打开需要加载页面资源，网速正常时几秒即可完成。加载期间不要连续刷新，出现短暂的空白属于正常现象。若长时间停在同一画面，可检查网络后重新载入一次。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div>
+            <h3>进入界面开始使用</h3>
+            <p>页面渲染完成后你会看到完整的功能界面，按页面提示完成必要的信息确认即可使用。整个过程没有安装向导，也没有“下一步—同意—完成”的重复点击。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心特性 -->
+  <section id="feature" aria-labelledby="feature-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Features</span>
+        <h2 id="feature-title">为什么强调“无需安装”这件事</h2>
+        <p>免安装不只是少点几步，它改变的是使用成本、设备负担和访问心态。</p>
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <h3>降低设备负担</h3>
+          <p>网页版不在本地留下独立客户端目录，安装包、缓存文件、更新补丁都不会堆积在磁盘角落。对于存储空间紧张的轻薄本、学生机、会议室公用电脑而言，这一点非常实际。</p>
+        </article>
+        <article class="card">
+          <h3>规避权限限制</h3>
+          <p>部分办公终端不允许自行安装软件，或者安装需要走审批流程。浏览器访问不受这类限制影响，打开网页即可操作，减少等待审批的时间成本。</p>
+        </article>
+        <article class="card">
+          <h3>使用即离开</h3>
+          <p>关闭标签页就等于结束本次访问，没有后台进程驻留，也不会拖慢开机速度。对偶尔使用、临时查询的用户来说，这种用完即走的体验更轻便。</p>
+        </article>
+        <article class="card">
+          <h3>界面自动适配</h3>
+          <p>同一入口在宽屏与窄屏下自动重排：桌面端横向铺开信息密度更高，移动端收起导航、放大按钮，保证手指点按准确，减少误触。</p>
+        </article>
+        <article class="card">
+          <h3>更新无感知</h3>
+          <p>线上页面由服务端统一维护，你下次打开看到的即是最新界面。不用留意更新提示，也不会出现新旧版本并存的混乱情况，功能文案前后一致。</p>
+        </article>
+        <article class="card">
+          <h3>入口集中好记</h3>
+          <p>所有功能集中在同一域名下的页面入口，收藏一次即可反复使用。相比在多个安装目录里寻找启动程序，浏览器书签的定位方式更直接。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 设备适配 -->
+  <section id="device" aria-labelledby="device-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Devices</span>
+        <h2 id="device-title">桌面端与移动端的访问体验对照</h2>
+        <p>同一套网页版，根据屏幕宽度呈现不同的布局节奏，但操作出口保持一致。</p>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption class="sr-only" style="position:absolute;left:-9999px">9.1网页版在不同设备上的访问体验对照</caption>
+          <thead>
+            <tr><th scope="col">使用维度</th><th scope="col">桌面端浏览器</th><th scope="col">移动端浏览器</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>推荐分辨率</td><td>1280×720 及以上</td><td>375×667 及以上</td></tr>
+            <tr><td>导航形态</td><td>顶部横向导航，全部入口平铺</td><td>折叠菜单，点击按钮展开</td></tr>
+            <tr><td>操作方式</td><td>鼠标点击、键盘输入与快捷键</td><td>触摸点按、滑动滚动</td></tr>
+            <tr><td>信息密度</td><td>多列栅格，一屏信息量更大</td><td>单列流式，内容纵向排列</td></tr>
+            <tr><td>推荐场景</td><td>办公、较长时段连续操作</td><td>通勤、碎片时间查看与确认</td></tr>
+            <tr><td>访问前提</td><td>浏览器版本较新、网络稳定</td><td>关闭省流模式，保证网络通畅</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="stats" style="margin-top:26px">
+        <div class="stat"><b>0</b><span>本地安装步骤</span></div>
+        <div class="stat"><b>3</b><span>核心操作步骤</span></div>
+        <div class="stat"><b>4</b><span>主流浏览器支持</span></div>
+        <div class="stat"><b>1</b><span>统一入口地址</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使用场景 -->
+  <section id="scene" aria-labelledby="scene-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Scenarios</span>
+        <h2 id="scene-title">这些情况下，网页版更合适</h2>
+        <p>以下场景来自真实使用习惯的归纳，挑一个最接近你的即可对照参考。</p>
+      </div>
+
+      <div class="grid grid-3" id="sceneGrid">
+        <article class="card scene-card" tabindex="0">
+          <h3>临时借用电脑</h3>
+          <p>在打印店、图书馆、自习室或朋友家临时借用设备，不方便安装任何程序。打开浏览器访问网页版，用完关闭，不给对方留下多余文件。</p>
+        </article>
+        <article class="card scene-card" tabindex="0">
+          <h3>办公终端受管控</h3>
+          <p>公司电脑禁止随意安装软件，安装需多级审批。网页版通过浏览器访问绕过这一限制，在合规范围内完成日常操作，也不必占用 IT 支持资源。</p>
+        </article>
+        <article class="card scene-card" tabindex="0">
+          <h3>多设备切换</h3>
+          <p>白天在办公室台式机操作，晚上用家里的平板或手机继续。三个设备共用一个入口，不需要在每台机器上重复安装一遍，也不担心版本不一致。</p>
+        </article>
+        <article class="card scene-card" tabindex="0">
+          <h3>存储空间吃紧</h3>
+          <p>老款笔记本、低存储手机用户，对每一个新装程序都格外谨慎。网页版不占本地安装空间，减少清理磁盘的频次。</p>
+        </article>
+        <article class="card scene-card" tabindex="0">
+          <h3>尝鲜式使用</h3>
+          <p>只是想先看看界面和功能是否合心意，不想因为一次尝试就在系统里留下客户端。先用网页版体验，确认合适后再说后续。</p>
+        </article>
+        <article class="card scene-card" tabindex="0">
+          <h3>教学与演示</h3>
+          <p>在课堂或会议室投屏演示时，直接打开浏览器就能展示完整界面，跳过安装环节，演示节奏更连贯，也不用担心演示机没装过。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 安全与识别 -->
+  <section id="safe" aria-labelledby="safe-title">
+    <div class="wrap">
+      <div class="split">
+        <figure class="figure">
+          <img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1000&q=70" alt="浏览器地址栏与安全连接标识，用于核对 9.1 网页版入口是否可信" loading="lazy" width="1000" height="667">
+          <figcaption>访问前核对地址栏域名与安全标识，是免安装访问中最值得养成的习惯。</figcaption>
+        </figure>
+        <div>
+          <span class="eyebrow">Safety</span>
+          <h2 id="safe-title">免安装访问也要核对入口</h2>
+          <p>网页版减少了安装环节，但“地址是否正确”这件事需要你自己确认。搜索引擎结果里可能混杂仿冒页面，正确的做法是把官方入口加入书签，而不是每次都从搜索结果点进去。</p>
+          <ul class="checklist">
+            <li>核对地址栏域名拼写，确认与书签中记录一致</li>
+            <li>优先选择带安全连接标识的地址访问</li>
+            <li>不轻信要求额外下载“加速器”或“专用浏览器”的页面</li>
+            <li>公共设备使用完毕及时退出并清理浏览记录</li>
+            <li>遇到跳转异常的页面立即关闭，换回手动输入的入口</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题 -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title">9.1网页版访问常见问题</h2>
+        <p>点击问题即可展开答案，内容针对“无需安装直接打开”这一使用方式整理。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="searchbox" role="search">
+          <label for="faqSearch" style="position:absolute;left:-9999px">搜索问题</label>
+          <input type="search" id="faqSearch" placeholder="输入关键词筛选问题，如：白屏" autocomplete="off">
+          <button class="btn small" id="faqClear" type="button">重置</button>
+        </div>
+      </div>
+
+      <div id="faqList">
+        <div class="faq-item" data-keyword="白屏 打不开 加载 空白">
+          <button class="faq-q" type="button" aria-expanded="false">打开页面一直是白屏或加载不出来怎么办？</button>
+          <div class="faq-a"><p>先确认网络是否正常，然后刷新一次页面。若仍无内容，尝试更换浏览器或清理当前站点缓存后重新访问。部分网络环境下会拦截未知域名，此时可切换到其他网络环境再试。持续白屏通常是脚本资源未加载完成，等待或重进即可。</p></div>
+        </div>
+        <div class="faq-item" data-keyword="安装 下载 客户端 需要">
+          <button class="faq-q" type="button" aria-expanded="false">使用 9.1网页版还需要下载客户端吗？</button>
+          <div class="faq-a"><p>不需要。网页版的设计目标就是在浏览器内完成访问与操作，下载与安装都不是必需步骤。页面不会引导你安装任何本地程序，遇到要求下载“专用客户端”的陌生页面请直接关闭。</p></div>
+        </div>
+        <div class="faq-item" data-keyword="手机 移动端 平板 适配">
+          <button class="faq-q" type="button" aria-expanded="false">手机上能直接打开吗，界面会不会乱？</button>
+          <div class="faq-a"><p>可以。页面采用响应式布局，移动端会自动收起导航、改为单列排列，按钮尺寸也针对触摸操作放大。建议使用较新版本的系统浏览器，并把屏幕亮度与字号调到舒适档位。</p></div>
+        </div>
+        <div class="faq-item" data-keyword="浏览器 兼容 版本 支持">
+          <button class="faq-q" type="button" aria-expanded="false">哪些浏览器可以正常使用？</button>
+          <div class="faq-a"><p>Chrome、Edge、Firefox、Safari 的近期版本都可以正常访问。较老的浏览器内核可能不支持部分样式与脚本特性，表现为排版错位或按钮无响应，升级浏览器即可解决。</p></div>
+        </div>
+        <div class="faq-item" data-keyword="书签 收藏 入口 地址">
+          <button class="faq-q" type="button" aria-expanded="false">怎样避免下次找不到入口？</button>
+          <div class="faq-a"><p>首次成功访问后，使用浏览器的“添加到书签”功能保存当前页面，并命名一个便于识别的名称。此后从书签栏点击进入即可，不必再手工输入地址，也能降低误入仿冒页面的风险。</p></div>
+        </div>
+        <div class="faq-item" data-keyword="缓存 记录 清理 隐私">
+          <button class="faq-q" type="button" aria-expanded="false">在公用电脑上使用要注意什么？</button>
+          <div class="faq-a"><p>使用完毕后退出页面，并在浏览器中清理该站点记录与缓存；不要勾选“记住密码”。如果浏览器支持无痕窗口，建议直接以无痕方式访问，关闭窗口后本地不保留访问痕迹。</p></div>
+        </div>
+        <div class="faq-item" data-keyword="插件 扩展 需要">
+          <button class="faq-q" type="button" aria-expanded="false">需要额外安装浏览器插件吗？</button>
+          <div class="faq-a"><p>不需要。网页版的功能在标准浏览器环境中即可运行，不依赖特定扩展。若页面提示安装未知来源插件，请停止操作并核对地址，这类提示通常来自非官方页面。</p></div>
+        </div>
+        <div class="faq-item" data-keyword="速度 卡顿 加载慢 网络">
+          <button class="faq-q" type="button" aria-expanded="false">页面加载速度偏慢是什么原因？</button>
+          <div class="faq-a"><p>常见原因包括网络波动、同时打开过多标签页、浏览器缓存过多。可以关闭暂时不用的标签页、切换到稳定的网络、清理缓存后重试。首次加载会比后续访问稍慢，属于正常现象。</p></div>
+        </div>
+      </div>
+      <div class="empty" id="faqEmpty">没有找到匹配的问题，试着换个关键词，或清除筛选查看全部条目。</div>
+    </div>
+  </section>
+
+  <!-- 用户答疑 -->
+  <section id="qa" aria-labelledby="qa-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Community</span>
+        <h2 id="qa-title">用户答疑与访问心得</h2>
+        <p>来自不同使用场景的反馈，点“有帮助”可以看到计数变化，点“收藏”可以标记想回头再看的内容。</p>
+      </div>
+
+      <div class="toolbar">
+        <button class="chip" data-qa-filter="all" aria-pressed="true" type="button">全部</button>
+        <button class="chip" data-qa-filter="quick" aria-pressed="false" type="button">临时使用</button>
+        <button class="chip" data-qa-filter="device" aria-pressed="false" type="button">设备相关</button>
+        <button class="chip" data-qa-filter="safe" aria-pressed="false" type="button">安全识别</button>
+      </div>
+
+      <div class="grid grid-2" id="qaGrid">
+        <article class="qa-card" data-cat="quick">
+          <div class="qa-top"><span class="avatar">陈</span><b>陈先生</b><small>临时使用</small></div>
+          <p>出差在酒店商务中心借用电脑，最怕装东西。直接用浏览器打开 9.1 网页版，填完要处理的内容就关掉，前台也不用帮忙卸载，省事。</p>
+          <div class="act-row">
+            <button class="act like" type="button">有帮助 <b>28</b></button>
+            <button class="act fav" type="button">收藏</button>
+            <button class="act copy" type="button" data-copy="https://www.example-91web.com/">复制链接</button>
+          </div>
+        </article>
+        <article class="qa-card" data-cat="device">
+          <div class="qa-top"><span class="avatar">李</span><b>李同学</b><small>设备相关</small></div>
+          <p>宿舍笔记本磁盘快满了，能少装一个就少装一个。网页版不占安装空间，手机也能打开同一入口，晚上躺在床上核对内容挺方便。</p>
+          <div class="act-row">
+            <button class="act like" type="button">有帮助 <b>41</b></button>
+            <button class="act fav" type="button">收藏</button>
+            <button class="act copy" type="button" data-copy="https://www.example-91web.com/">复制链接</button>
+          </div>
+        </article>
+        <article class="qa-card" data-cat="safe">
+          <div class="qa-top"><span class="avatar">周</span><b>周女士</b><small>安全识别</small></div>
+          <p>之前从搜索结果点进过一个山寨页，页面一直弹下载提示，吓得我马上关了。后来学乖了，先把正确入口存进书签，以后只从书签进。</p>
+          <div class="act-row">
+            <button class="act like" type="button">有帮助 <b>63</b></button>
+            <button class="act fav" type="button">收藏</button>
+            <button class="act copy" type="button" data-copy="https://www.example-91web.com/">复制链接</button>
+          </div>
+        </article>
+        <article class="qa-card" data-cat="quick">
+          <div class="qa-top"><span class="avatar">吴</span><b>吴先生</b><small>临时使用</small></div>
+          <p>家里长辈不会装软件，也不会找桌面图标。我把入口放进浏览器书签，教他点一下收藏栏就行，省了很多远程指导的电话。</p>
+          <div class="act-row">
+            <button class="act like" type="button">有帮助 <b>19</b></button>
+            <button class="act fav" type="button">收藏</button>
+            <button class="act copy" type="button" data-copy="https://www.example-91web.com/">复制链接</button>
+          </div>
+        </article>
+        <article class="qa-card" data-cat="device">
+          <div class="qa-top"><span class="avatar">赵</span><b>赵女士</b><small>设备相关</small></div>
+          <p>平板横屏打开时布局很舒服，导航收起来后内容区更宽。手机竖屏时会变成单列，按钮也变大，点起来不容易误触。</p>
+          <div class="act-row">
+            <button class="act like" type="button">有帮助 <b>35</b></button>
+            <button class="act fav" type="button">收藏</button>
+            <button class="act copy" type="button" data-copy="https://www.example-91web.com/">复制链接</button>
+          </div>
+        </article>
+        <article class="qa-card" data-cat="safe">
+          <div class="qa-top"><span class="avatar">孙</span><b>孙工</b><small>安全识别</small></div>
+          <p>公司终端有安装限制，网页版刚好绕开这个问题。我一般用无痕窗口访问，用完关窗不留记录，符合我们内部的使用规范。</p>
+          <div class="act-row">
+            <button class="act like" type="button">有帮助 <b>52</b></button>
+            <button class="act fav" type="button">收藏</button>
+            <button class="act copy" type="button" data-copy="https://www.example-91web.com/">复制链接</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>9.1网页版</h4>
+        <p class="foot-desc">浏览器直接打开即可使用的 9.1 网页版，免下载、免安装、多端自适应。收藏官方入口，随时进入，用完即走。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#intro">产品介绍</a></li>
+          <li><a href="#access">访问步骤</a></li>
+          <li><a href="#feature">核心特性</a></li>
+          <li><a href="#device">设备适配</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用帮助</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#qa">用户答疑</a></li>
+          <li><a href="#safe">安全识别</a></li>
+          <li><a href="#scene">使用场景</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>访问提示</h4>
+        <ul>
+          <li><a href="#top">返回顶部入口</a></li>
+          <li><a href="#access">入口地址复制</a></li>
+          <li><a href="#device">浏览器兼容说明</a></li>
+          <li><a href="#safe">仿冒页面识别</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 9.1网页版 · 聚焦“无需安装直接打开”的浏览器访问体验</span>
+      <span>内容更新于 2026年12月3日 · 本页为使用指南页面</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://www.example-91web.com/#website",
+      "url": "https://www.example-91web.com/",
+      "name": "9.1网页版无需安装直接打开",
+      "description": "浏览器直接访问的9.1网页版，免下载、免安装、多端适配，提供入口识别与访问步骤说明。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.example-91web.com/#org",
+      "name": "9.1网页版",
+      "url": "https://www.example-91web.com/",
+      "description": "提供无需安装、浏览器直接打开的9.1网页版访问服务与使用指南。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"打开页面一直是白屏或加载不出来怎么办？","acceptedAnswer":{"@type":"Answer","text":"先确认网络是否正常，刷新一次页面；若仍无内容，更换浏览器或清理站点缓存后重试，也可切换网络环境再访问。"}},
+        {"@type":"Question","name":"使用9.1网页版还需要下载客户端吗？","acceptedAnswer":{"@type":"Answer","text":"不需要。网页版在浏览器内完成访问与操作，下载安装都不是必需步骤，遇到要求下载专用客户端的陌生页面请直接关闭。"}},
+        {"@type":"Question","name":"手机上能直接打开吗？","acceptedAnswer":{"@type":"Answer","text":"可以。页面采用响应式布局，移动端自动收起导航并改为单列排列，按钮尺寸适配触摸操作。"}},
+        {"@type":"Question","name":"怎样避免下次找不到入口？","acceptedAnswer":{"@type":"Answer","text":"首次成功访问后把页面加入浏览器书签，之后从书签进入即可，不必手工输入地址，也能降低误入仿冒页面的风险。"}}
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 复制链接 */
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly','');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error('copy failed'));
+      }catch(e){ reject(e); }
+    });
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-copy]');
+    if(!btn) return;
+    var text = btn.getAttribute('data-copy') || location.href;
+    copyText(text).then(function(){
+      toast('入口链接已复制，可粘贴到浏览器地址栏');
+      if(btn.classList.contains('act')){
+        btn.classList.add('on');
+        btn.textContent = '已复制';
+        setTimeout(function(){
+          btn.classList.remove('on');
+          btn.textContent = '复制链接';
+        }, 1800);
+      }
+    }).catch(function(){
+      toast('复制失败，请手动选中链接复制');
+    });
+  });
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  if(navToggle && navLinks){
+    navToggle.addEventListener('click', function(){
+      var open = navLinks.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.textContent = open ? '✕' : '☰';
+    });
+    navLinks.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && window.innerWidth <= 768){
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded','false');
+        navToggle.textContent = '☰';
+      }
+    });
+  }
+
+  /* 常见问题折叠 */
+  var faqList = document.getElementById('faqList');
+  if(faqList){
+    faqList.addEventListener('click', function(e){
+      var q = e.target.closest('.faq-q');
+      if(!q) return;
+      var item = q.parentElement;
+      var ans = item.querySelector('.faq-a');
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(ans){
+        ans.style.maxHeight = open ? (ans.scrollHeight + 40) + 'px' : '0px';
+      }
+    });
+  }
+
+  /* FAQ 搜索过滤 */
+  var faqSearch = document.getElementById('faqSearch');
+  var faqClear = document.getElementById('faqClear');
+  var faqEmpty = document.getElementById('faqEmpty');
+  function filterFaq(){
+    if(!faqList) return;
+    var kw = (faqSearch && faqSearch.value || '').trim().toLowerCase();
+    var items = faqList.querySelectorAll('.faq-item');
+    var visible = 0;
+    items.forEach(function(it){
+      var text = (it.textContent + ' ' + (it.getAttribute('data-keyword')||'')).toLowerCase();
+      var show = !kw || text.indexOf(kw) !== -1;
+      it.classList.toggle('hide', !show);
+      if(show) visible++;
+      if(!show && it.classList.contains('open')){
+        it.classList.remove('open');
+        var q = it.querySelector('.faq-q');
+        if(q) q.setAttribute('aria-expanded','false');
+        var a = it.querySelector('.faq-a');
+        if(a) a.style.maxHeight = '0px';
+      }
+    });
+    if(faqEmpty) faqEmpty.classList.toggle('show', visible === 0);
+  }
+  if(faqSearch){ faqSearch.addEventListener('input', filterFaq); }
+  if(faqClear){
+    faqClear.addEventListener('click', function(){
+      if(faqSearch){ faqSearch.value = ''; }
+      filterFaq();
+      toast('已重置筛选，展示全部问题');
+    });
+  }
+
+  /* 用户答疑：点赞 / 收藏 / 标签筛选 */
+  var qaGrid = document.getElementById('qaGrid');
+  if(qaGrid){
+    qaGrid.addEventListener('click', function(e){
+      var like = e.target.closest('.like');
+      var fav = e.target.closest('.fav');
+      if(like){
+        var numEl = like.querySelector('b');
+        var n = parseInt((numEl && numEl.textContent) || '0', 10);
+        if(like.classList.contains('on')){
+          like.classList.remove('on');
+          if(numEl) numEl.textContent = Math.max(0, n - 1);
+          toast('已取消有帮助');
+        }else{
+          like.classList.add('on');
+          if(numEl) numEl.textContent = n + 1;
+          toast('感谢反馈，已记录你的“有帮助”');
+        }
+      }
+      if(fav){
+        var on = fav.classList.toggle('on');
+        fav.textContent = on ? '已收藏' : '收藏';
+        toast(on ? '已标记收藏，可稍后回看' : '已取消收藏');
+      }
+    });
+  }
+
+  var qaChips = document.querySelectorAll('[data-qa-filter]');
+  if(qaChips.length && qaGrid){
+    qaChips.forEach(function(chip){
+      chip.addEventListener('click', function(){
+        var val = chip.getAttribute('data-qa-filter');
+        qaChips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+        var cards = qaGrid.querySelectorAll('.qa-card');
+        cards.forEach(function(card){
+          var show = (val === 'all') || (card.getAttribute('data-cat') === val);
+          card.classList.toggle('hide', !show);
+        });
+      });
+    });
+  }
+
+  /* 场景卡片：悬停/聚焦动效已由 CSS 处理，点击给出提示 */
+  var sceneGrid = document.getElementById('sceneGrid');
+  if(sceneGrid){
+    sceneGrid.addEventListener('click', function(e){
+      var card = e.target.closest('.scene-card');
+      if(card){
+        var title = card.querySelector('h3');
+        toast('你正在查看场景：' + (title ? title.textContent : ''));
+      }
+    });
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  if(toTop){
+    window.addEventListener('scroll', function(){
+      if(window.scrollY > 500){ toTop.classList.add('show'); }
+      else{ toTop.classList.remove('show'); }
+    }, {passive:true});
+    toTop.addEventListener('click', function(){
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+
+  /* 首次进入提示 */
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      toast('提示：建议先把入口加入书签，下次直接打开更省事');
+    }, 900);
+  });
+})();
+</script>
+</body>
+</html>
